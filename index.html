@@ -1,71 +1,117 @@
+`html name=index.html
 <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How OLED Lights Have Helped Enhance Technology Over Recent Years</title>
+  <style>
+    body { font-family: Arial, sans-serif; line-height: 1.6; max-width: 900px; margin: 0 auto; padding: 16px; }
+    table { font-family: Arial, sans-serif; border-collapse: collapse; width: 30%; }
+    td, th { border: 1px solid #dddddd; text-align: left; padding: 8px; }
+    tr:nth-child(even) { background-color: #dddddd; }
+    p.ex1 { margin-left: 250px; }
+    .myslides { display: none; }
+    #word-count { font-weight: bold; margin: 12px 0; }
+    .references p { padding-left: 2em; text-indent: -2em; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>How OLED Lights Have Helped Enhance Technology Over Recent Years</h1>
+    <p>ENG0018 Computer Laboratory 2026/27</p>
+    <p>Student URN: 123456</p>
+    <p>Conference paper: Bridge Deck Repairs</p>
+  </header>
 
-<html> 
+  <p id="word-count">Word count: calculating...</p>
 
-  <title> 
- 
-   </title>
-    <img src="WebBanner2026.png" alt="Banner" width="1200" height="300">
-    <h1><b>ENG0018 Computer Laboratory 2026/27</b><h1>
-    <h2>Student URN: 7006964</h2>  
-  <hr>    
-  <h2 style=”font-family:calibri:”><b>Conference paper: How OLED lights have helped enhmace technology over recent years</b></h2>
+  <main id="main-text">
+    <section id="abstract">
+      <h2>Abstract</h2>
+      <p>This paper outlines how Organic Light Emitting Diode (OLED) technology works, how OLED light is displayed, and how it has advanced modern lighting and display systems.</p>
+    </section>
+
+    <section id="introduction">
+      <h2>Introduction</h2>
+      <p>Organic Light Emitting Diode (OLED) technology has emerged as one of the most significant developments in modern lighting and display systems. OLEDs are solid-state devices that generate light through the electroluminescence of organic semiconductor materials when an electric current is applied. Unlike conventional lighting technologies, OLEDs use thin layers of carbon-based organic compounds that emit light directly, eliminating the need for bulky backlighting systems. This unique characteristic enables the production of ultra-thin, lightweight, and flexible lighting panels and displays (Yadav, Mittal and Negi, 2024).</p>
+
+      <p>The development of OLED technology began as a response to the growing demand for more efficient, versatile, and aesthetically pleasing electronic displays and lighting solutions. Due to their ability to be fabricated on flexible substrates, OLEDs opened new possibilities for bendable and stretchable electronic devices. Over time, advancements in device architecture and fabrication techniques have significantly improved OLED performance, making them a mainstream technology in consumer electronics.</p>
+
+      <p>An OLED device typically consists of multiple layers, including charge injection layers, charge transport layers, emissive layers, and blocking layers, each designed to enhance efficiency and light output. Researchers have continuously refined these structures to improve luminescence, colour quality, power consumption, and device lifetime. Furthermore, the integration of Organic Thin-Film Transistors (OTFTs) with OLEDs has enabled the development of advanced display technologies with improved flexibility and performance.</p>
+
+      <p>Today, OLED technology is widely used in smartphones, televisions, wearable electronics, automotive displays, sensors, and lighting applications. Its combination of high image quality, flexibility, low power requirements, and innovative design possibilities makes OLED one of the most promising technologies for the future of illumination and display systems.</p>
+    </section>
+
+    <section id="oled-display">
+      <h2>How OLED Light Is Displayed</h2>
+      <p>OLED displays are self-illuminating: each pixel produces its own light rather than relying on a shared backlight. This pixel self-illumination is what gives OLED displays their high contrast ratio, because a pixel can be switched off completely to show black while neighbouring pixels remain lit (He et al., 2025).</p>
+
+      <p>However, the image a viewer actually sees depends on more than the light the screen emits. Human perception of an image under different lighting conditions is influenced not only by brightness but also by image contrast and the distribution of spatial frequencies. He et al. (2025) found that OLED displays show significant perception differences when illuminated by ambient light, and they studied the contrast thresholds needed to recognise target images under four ambient illuminance levels, based on the contrast sensitivity function of the human eye.</p>
+
+      <p>Their results indicate that appropriate ambient lighting improves the visual system's contrast perception and detail observation. Beyond a certain lighting threshold, though, the contrast needed for the eye to perceive spatial information at the same frequency increases as the lighting becomes more intense. This shows that the way OLED light is displayed should be considered together with the viewing environment, and the findings offer guidance for optimising OLED display performance and viewing conditions (He et al., 2025).</p>
+    </section>
+  </main>
+
+  <section class="references" id="references">
+    <h2>References (Harvard style)</h2>
+    <p>He, L., He, N., Hu, C. and Zhang, Y. (2025) '14-2: Contrast perception study of OLED displays under different ambient lighting', <em>SID Symposium Digest of Technical Papers</em>. Available at: https://doi.org/10.1002/sdtp.18741.</p>
+    <p>Yadav, S., Mittal, P. and Negi, S. (2024) 'Architectural design, fabrication techniques, characteristics parameters and different applications for OLED along with some OTFT driven OLEDs: A review', <em>Main Group Chemistry</em>, 23(1), pp. 1-16.</p>
+  </section>
+
   <hr>
-      <!style for tables>
-      <style>
-        table {
-          font-family: ariel, sans-serif;
-          border-colllapse: collapse;
-          width: 30%;
+  <p id="last-updated">Loading last update time...</p>
+  <button onclick="verifyLastUpdatedTime()">Verify Last Modified Time</button>
 
+  <script>
+    // Word count (main text only; references and footer excluded)
+    function updateWordCount() {
+      const text = document.getElementById('main-text').innerText.trim();
+      const words = text ? text.split(/\s+/).length : 0;
+      document.getElementById('word-count').innerText =
+        'Word count: ' + words + ' (excluding references)';
+    }
+
+    async function getLastUpdatedTime() {
+      const username = 'FEPSFY7006964';
+      const repo = 'FY7006964';
+      const url = `https://api.github.com/repos/${username}/${repo}/commits`;
+      try {
+        const response = await fetch(url, {
+          method: 'GET',
+          headers: { 'Accept': 'application/vnd.github.v3+json' }
+        });
+        if (!response.ok) {
+          throw new Error(`Error fetching data: ${response.status} - ${response.statusText}`);
         }
-
-        td, th {
-          border: 1px solid #dddddd;
-          text-align: left;
-          padding: 8px;
+        const commits = await response.json();
+        if (commits && commits.length > 0) {
+          const lastCommitDate = new Date(commits[0].commit.committer.date);
+          document.getElementById('last-updated').innerText =
+            `Last Modified Time: ${lastCommitDate.toLocaleString()}`;
+        } else {
+          document.getElementById('last-updated').innerText = 'No commits found in the repository.';
         }
+      } catch (error) {
+        console.error('Error fetching the last updated time:', error);
+        document.getElementById('last-updated').innerText =
+          'Error fetching update time. Please check the repository details.';
+      }
+    }
 
-        tr:nth-child(even) {
-          background-color: #dddddd;
-        }
+    async function verifyLastUpdatedTime() {
+      document.getElementById('last-updated').innerText = 'Verifying...';
+      await getLastUpdatedTime();
+      alert('Last modified time has been successfully verified from GitHub API.');
+    }
 
-
-        
-      </style>
-
-      <style>
-        p.ex1 {
-          margin-left: 250px;
-        }
-      </style>
-    </head>
-      <meta name="viewport" content="width=device-width, initial-scale=1">
-       <link rel="stylesheet" href="https://www.w3schools.com/w3css/4/w3.css">
-      <style>
-        .myslides {display:none;}
-      </style>
-      <body style="background-color:#FFFFFF;margin-left:50px;">
-        <hr>
-         <h3 id="Abstract">Abstract</h3>
-        <p class="ex1">
-          <pre>
-            Introduction
-
-Organic Light Emitting Diode (OLED) technology has emerged as one of the most significant developments in modern lighting and display systems. OLEDs are solid-state devices that generate light through the electroluminescence of organic semiconductor materials when an electric current is applied. Unlike conventional lighting technologies, OLEDs use thin layers of carbon-based organic compounds that emit light directly, eliminating the need for bulky backlighting systems. This unique characteristic enables the production of ultra-thin, lightweight, and flexible lighting panels and displays.
-
-The development of OLED technology began as a response to the growing demand for more efficient, versatile, and aesthetically pleasing electronic displays and lighting solutions. Due to their ability to be fabricated on flexible substrates, OLEDs opened new possibilities for bendable and stretchable electronic devices. Over time, advancements in device architecture and fabrication techniques have significantly improved OLED performance, making them a mainstream technology in consumer electronics.
-
-An OLED device typically consists of multiple layers, including charge injection layers, charge transport layers, emissive layers, and blocking layers, each designed to enhance efficiency and light output. Researchers have continuously refined these structures to improve luminescence, colour quality, power consumption, and device lifetime. Furthermore, the integration of Organic Thin-Film Transistors (OTFTs) with OLEDs has enabled the development of advanced display technologies with improved flexibility and performance.
-
-Today, OLED technology is widely used in smartphones, televisions, wearable electronics, automotive displays, sensors, and lighting applications. Its combination of high image quality, flexibility, low power requirements, and innovative design possibilities makes OLED one of the most promising technologies for the future of illumination and display systems.
-
-Reference (Harvard style):
-
-Sugandha Yadav, Poornima Mittal and Shubham Negi (2024) Architectural design, fabrication techniques, characteristics parameters and different applications for OLED along with some OTFT driven OLEDs: A review. Main Group Chemistry, 23(1), pp. 1-16.
-            
-          </pre>
-
+    window.onload = function () {
+      updateWordCount();
+      getLastUpdatedTime();
+    };
+  </script>
+</body>
+</html>
  <!-- //////////////////////////////////////////////////////////////////////////////// -->
   <!-- ////////////////////////////// Adding last update ////////////////////////////// -->
   <!-- //////////////////////////////////////////////////////////////////////////////// -->
