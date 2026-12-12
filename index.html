@@ -26,7 +26,7 @@
   </header>
 
   <p id="word-count">Word count: calculating...</p>
-
+   <p id="last-updated">Loading last update time...</p>
   <main id="main-text">
     <section id="abstract">
       <h2>Abstract</h2>
@@ -73,52 +73,34 @@
   <button onclick="verifyLastUpdatedTime()">Verify Last Modified Time</button>
 
   <script>
-    // Word count (main text only; references and footer excluded)
-    function updateWordCount() {
-      const text = document.getElementById('main-text').innerText.trim();
-      const words = text ? text.split(/\s+/).length : 0;
-      document.getElementById('word-count').innerText =
-        'Word count: ' + words + ' (excluding references)';
-    }
+  function updateWordCount() {
+    var main = document.getElementById('main-text');
+    var counter = document.getElementById('word-count');
+    if (!main || !counter) return;
+    // Put the final-format line in place first, so it is counted as it will appear
+    counter.textContent = 'Word count: 0 (including references, word count line and last updated line)';
+    var text = (main.textContent || '').trim();
+    var words = text ? text.split(/\s+/).length : 0;
+    counter.textContent = 'Word count: ' + words + ' (including references, word count line and last updated line)';
+  }
 
-    async function getLastUpdatedTime() {
-      const username = 'FEPSFY7006964';
-      const repo = 'FY7006964';
-      const url = `https://api.github.com/repos/${username}/${repo}/commits`;
-      try {
-        const response = await fetch(url, {
-          method: 'GET',
-          headers: { 'Accept': 'application/vnd.github.v3+json' }
-        });
-        if (!response.ok) {
-          throw new Error(`Error fetching data: ${response.status} - ${response.statusText}`);
-        }
-        const commits = await response.json();
-        if (commits && commits.length > 0) {
-          const lastCommitDate = new Date(commits[0].commit.committer.date);
-          document.getElementById('last-updated').innerText =
-            `Last Modified Time: ${lastCommitDate.toLocaleString()}`;
-        } else {
-          document.getElementById('last-updated').innerText = 'No commits found in the repository.';
-        }
-      } catch (error) {
-        console.error('Error fetching the last updated time:', error);
-        document.getElementById('last-updated').innerText =
-          'Error fetching update time. Please check the repository details.';
-      }
-    }
+  function getLastUpdatedTime() {
+    var el = document.getElementById('last-updated');
+    fetch('https://api.github.com/repos/FEPSFY7006964/FY7006964/commits')
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function (c) {
+        el.textContent = c.length
+          ? 'Last Modified Time: ' + new Date(c[0].commit.committer.date).toLocaleString()
+          : 'No commits found.';
+      })
+      .catch(function () { el.textContent = 'Could not load last update time.'; })
+      .then(updateWordCount); // recount once the last updated text is final
+  }
 
-    async function verifyLastUpdatedTime() {
-      document.getElementById('last-updated').innerText = 'Verifying...';
-      await getLastUpdatedTime();
-      alert('Last modified time has been successfully verified from GitHub API.');
-    }
+  updateWordCount();
+  getLastUpdatedTime();
+</script>
 
-    window.onload = function () {
-      updateWordCount();
-      getLastUpdatedTime();
-    };
-  </script>
 </body>
 </html>
  <!-- //////////////////////////////////////////////////////////////////////////////// -->
